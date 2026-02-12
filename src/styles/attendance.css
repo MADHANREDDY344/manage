@@ -1,0 +1,25 @@
+/* PAGE WRAPPER */
+.attendance-page {
+  padding: 40px;
+}
+
+/* Title */
+.attendance-page h1 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #06385A;
+  margin-bottom: 30px;
+}
+
+/* Attendance card */
+.attendance-card {
+  background: #fff;
+  padding: 25px;
+  width: 350px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.attendance-card h2 {
+  color: #06385a;
+}

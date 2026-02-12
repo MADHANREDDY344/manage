@@ -1,0 +1,9 @@
+.main-content {
+  margin-left: 240px; 
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.sidebar.collapsed + .main-content {
+  margin-left: 80px;
+}

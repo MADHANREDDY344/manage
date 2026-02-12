@@ -1,0 +1,15 @@
+.home-page {
+  padding: 40px;
+}
+
+.home-page h2 {
+  font-size: 32px;
+  color: #06385A;
+  margin-bottom: 20px;
+}
+
+.home-page p {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.6;
+}

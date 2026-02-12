@@ -1,0 +1,160 @@
+/* --- Premium Smooth Sidebar Animations --- */
+
+.sidebar {
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --sidebar-bg: linear-gradient(180deg, #06385A 0%, #05305A 100%);
+  --sidebar-accent: #00d4ff;
+  --sidebar-text: #ffffff;
+
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* BRAND */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  color: var(--sidebar-text);
+  font-size: 18px;
+  font-weight: 700;
+
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.brand .logo {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Premium brand styling */
+.brand.premium .logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(11,37,88,0.35), inset 0 -8px 20px rgba(255,255,255,0.03);
+  background: linear-gradient(135deg, #2b1055 0%, #4b2b7f 35%, #0ea5e9 100%);
+}
+
+.brand.premium .logo svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.25)); }
+
+.brand.premium .name {
+  background: linear-gradient(90deg, #e2b842 0%, #7b2eff 45%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+.sidebar.collapsed .brand .name {
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+/* --- Menu / Hover / Label Animations --- */
+.menu {
+  list-style: none;
+  margin: 8px 0;
+  padding: 8px 0;
+}
+.menu li {
+  margin: 6px 8px;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 0 6px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 200ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+.menu a .icon {
+  width: 28px;
+  display: inline-flex;
+  justify-content: center;
+}
+.menu a .label {
+  display: inline-block;
+  transition: color 180ms ease, transform 200ms ease;
+  will-change: transform, color;
+}
+
+/* Hover: subtle background and label accent */
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(6px);
+}
+.menu a:hover .label {
+  color: var(--sidebar-accent);
+  transform: translateX(4px);
+}
+
+/* Active link styling */
+.menu a.active {
+  background: rgba(0, 212, 255, 0.12);
+  box-shadow: inset 4px 0 0 var(--sidebar-accent);
+}
+
+/* Small fade/slide for labels on load */
+@keyframes labelFadeIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.menu a .label {
+  animation: labelFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide any leftover notification badge if present */
+.notification-badge { display: none !important; }
+
+/* Spacer to push logout button to bottom */
+.spacer {
+  flex: 1;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.sidebar ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.sidebar * {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Footer styling */
+.footer {
+  padding: 12px 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
